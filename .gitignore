@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+.venv/
+intro.mp4
+portrait.jpg
+__pycache__/
+intro-*.mp4
+artifacts/video-comparison/
+artifacts/hero/
