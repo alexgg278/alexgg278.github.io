@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint .",
     "hero": "python3 scripts/build-hero-assets.py",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "lenis": "^1.3.26",
