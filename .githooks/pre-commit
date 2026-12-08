@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs the same lint and type check as .github/workflows/ci.yaml.
+# Note: this checks the files on disk, including unstaged changes.
+set -e
+npm run lint
+npm run typecheck

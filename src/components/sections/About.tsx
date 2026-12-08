@@ -316,7 +316,7 @@ export default function About() {
               <div>
                 <dt>Education</dt>
                 <dd>
-                  {edu.degree} · {edu.school}, {edu.place}
+                  {edu.degree} · {edu.school}
                 </dd>
               </div>
               <div>

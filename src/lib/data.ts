@@ -1,4 +1,4 @@
-/** Public portfolio content adapted from the CV master in job-ai-search. Client names are limited to work experience. */
+/** Public portfolio content. Client names are limited to work experience. */
 export type NavItem = { id: string; label: string };
 
 export type Skill = {

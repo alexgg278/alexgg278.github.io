@@ -1,6 +1,6 @@
 # Alex González — alexintheloop portfolio
 
-Personal portfolio for a Senior AI Engineer and Architect, built with Next.js, React, TypeScript, Tailwind CSS and Lenis. Content comes from the CV master in the sibling `job-ai-search` project. Project cards anonymise clients; work experience retains employer and client names. Job-search preferences, negotiations and private notes are not published.
+Personal portfolio for a Senior AI Engineer and Architect, built with Next.js, React, TypeScript, Tailwind CSS and Lenis. Project cards anonymise clients; work experience retains employer and client names.
 
 ## Run locally
 
@@ -13,28 +13,33 @@ npm run dev
 
 Open http://localhost:3000. Stop the server with Ctrl+C.
 
-For a production build:
+For a production build (static site written to `out/`):
 
 ```bash
 npm run build
-npm start
 ```
 
-Before deploying, set `NEXT_PUBLIC_SITE_URL` to your public domain. See `.env.example`. The hostname is used for social sharing URLs. Checks: `npm run lint` and `npm run typecheck`.
+Preview it with `python3 -m http.server -d out 3000`.
+
+Checks: `npm run lint` and `npm run typecheck`.
+
+## Deploy
+
+Work on a feature branch and open a pull request into `main`. `.github/workflows/ci.yaml` runs lint, type check and build without publishing. Merging into `main` runs `.github/workflows/deploy.yaml`, which builds and publishes the site to GitHub Pages. Both workflows set `NEXT_PUBLIC_SITE_URL`, used for social sharing URLs; change it in both if you move to your own domain.
+
+A pre-commit hook runs lint and type check before each commit; `npm ci` or `npm install` enables it. Details of the pipeline: [docs/ci-cd.md](docs/ci-cd.md).
 
 ## Update your profile
 
-`src/lib/data.ts` stores profile, skills, projects, experience, education, certifications and impact metrics. The community section is empty and automatically hidden. The original owner's content and media have been removed. The downloadable CV is `public/Alex-Gonzalez-CV.pdf`, copied from `job-ai-search/artifacts/cv/CV_no_photo.pdf`; replace it when you update your general CV. The source folder is left intact.
+`src/lib/data.ts` stores profile, skills, projects, experience, education, certifications and impact metrics. The community section is empty and automatically hidden. The downloadable CV is `public/Alex-Gonzalez-CV.pdf`; replace it when you update your general CV.
 
 `src/components/ui/MiniUI.tsx` contains illustrative project architecture diagrams. These are not screenshots. Company names belong in `EXPERIENCE`, not project titles, descriptions, diagrams or impact captions.
 
 ## Avatar and introduction video
 
-The original avatar was footage of the previous owner, not a 3D model or an avatar generator bundled with the project. Its generated video lived at `public/hero/hero.webm` and `public/hero/hero.mp4`; its poster at `public/hero/poster.webp`; the ID-card photo at `public/portrait-bust.webp`. These have been removed.
+The site uses your processed introduction video in the hero and `public/profile/portrait.webp` on the ID card. An editable initials fallback remains at `public/profile/avatar.svg`. `PROFILE.portrait` selects the image and `PROFILE.heroVideo` controls whether the hero shows video. The generator processes the recording you supply.
 
-The site now uses your processed introduction video in the hero and `public/profile/portrait.webp` on the ID card. An editable initials fallback remains at `public/profile/avatar.svg`. `PROFILE.portrait` selects the image and `PROFILE.heroVideo` controls whether the hero shows video. The generator processes the recording you supply.
-
-To recreate the original treatment:
+To generate the video assets:
 
 1. Record a short introduction, standing against a plain light background with even lighting. Save the original recording as `intro.mp4` in the project root (or pass any path with `--src`). Use your own voice; no voice generation service is required.
 2. Save your portrait as `portrait.jpg`, or let the script choose a frame from the video.
